@@ -86,7 +86,7 @@
   function planos() {
     return '<div class="plans"><p class="tag mono">$ rapidcode --planos-suporte</p><h3>Planos de suporte</h3><div class="grid grid--3">' +
       D.planos.map(function (p) {
-        return '<div class="card plan card--static' + (p.pop ? ' plan--hot' : '') + '">' + (p.pop ? '<span class="badge mono">mais popular</span>' : '') +
+        return '<div class="card plan card--static' + (p.pop ? ' plan--hot' : '') + '">' + (p.pop ? '<span class="badge mono">recomendado</span>' : '') +
           '<h3>' + p.nome + '</h3><p class="price mono">Sob consulta</p>' + lista(p.itens) +
           '<a class="btn' + (p.pop ? '' : ' btn--ghost') + '" href="contato.html?assunto=' + encodeURIComponent('Suporte e outsourcing de TI') + '">Consultar plano ' + p.nome + '</a></div>';
       }).join('') +
@@ -187,25 +187,6 @@
     }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
     revs.forEach(function (e) { io.observe(e); });
   }
-
-  // Contadores
-  function runCount(el) {
-    var to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
-    if (reduce) { el.textContent = to.toFixed(dec) + suf; return; }
-    var t0 = performance.now(), dur = 1600;
-    (function f(t) {
-      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = (to * e).toFixed(dec) + suf;
-      if (p < 1) requestAnimationFrame(f);
-    })(t0);
-  }
-  var counters = $$('[data-count]');
-  if ('IntersectionObserver' in window) {
-    var co = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { runCount(en.target); co.unobserve(en.target); } });
-    }, { threshold: .6 });
-    counters.forEach(function (e) { co.observe(e); });
-  } else { counters.forEach(runCount); }
 
   // Linha do tempo
   var tl = $('#timeline'), fill = $('#tlFill'), steps = tl ? $$('li', tl) : [];

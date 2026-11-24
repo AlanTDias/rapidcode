@@ -131,13 +131,9 @@ a.card{display:block}
 .price{color:var(--white);font-size:15px;margin-bottom:6px}
 .badge{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;background:var(--accent);color:#000;padding:2px 8px;border-radius:2px}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:30px 0}
-.stat{border-left:2px solid var(--accent);padding:4px 0 4px 18px}
-.stat b{display:block;font:700 clamp(30px,4vw,46px) "Space Grotesk",sans-serif;background:linear-gradient(90deg,#FFFFFF,#7CFF5C);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:var(--muted);font-size:14px}
-.quotes{margin-top:10px}
-blockquote.card{font-size:15.5px;color:var(--white-dim);font-style:normal}
-blockquote cite{display:block;margin-top:14px;font-size:12px;color:var(--accent-hi);font-style:normal}
+.commits{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:30px 0 0;padding:0}
+.commits li{border-left:2px solid var(--accent);padding:4px 0 4px 18px;font:600 clamp(17px,1.6vw,20px)/1.35 "Space Grotesk",sans-serif;color:var(--white)}
+.commits span{display:block;margin-bottom:8px;font-size:12px;font-weight:500;color:var(--accent-hi)}
 
 /* Serviços (página detalhada) */
 .svc{padding:30px;margin-bottom:22px}
@@ -198,7 +194,7 @@ blockquote cite{display:block;margin-top:14px;font-size:12px;color:var(--accent-
 
 @media (max-width:960px){
   .grid--3,.grid--4{grid-template-columns:repeat(2,1fr)}
-  .stats{grid-template-columns:repeat(2,1fr)}
+  .commits{grid-template-columns:repeat(2,1fr)}
   .cols{grid-template-columns:1fr 1fr}
   .cols>div:last-child{grid-column:1/-1}
 }
@@ -237,4 +233,8 @@ blockquote cite{display:block;margin-top:14px;font-size:12px;color:var(--accent-
   .reveal{opacity:1;transform:none}
   #rain{display:none}
   .marquee__track{flex-wrap:wrap;width:auto;justify-content:center}
+  .marquee__track>[aria-hidden="true"]{display:none}
+}
+@media (max-width:600px){
+  .figwide{display:none}
 }

@@ -61,8 +61,8 @@ window.RC = {
     { nome: 'RapidDesk', ico: '🎫', txt: 'Sistema de chamados (service desk): abertura por e-mail ou portal, SLA por prioridade e relatórios simples.' }
   ],
   planos: [
-    { nome: 'Basic', itens: ['Suporte remoto', 'Suporte presencial', 'Manutenção corretiva e preventiva', 'Backup local'] },
-    { nome: 'Standard', pop: true, itens: ['Tudo do Basic', 'Antivírus gerenciado', 'Firewall'] },
-    { nome: 'Premium', itens: ['Tudo do Standard', 'Backup em nuvem', 'E-mail', 'Monitoramento 24x7', 'Consultoria'] }
+    { nome: 'Basic', itens: ['Suporte remoto em horário comercial', 'Suporte presencial sob agendamento', 'Manutenção corretiva e preventiva', 'Backup local', 'Relatório trimestral'] },
+    { nome: 'Standard', pop: true, itens: ['Tudo do Basic', 'SLA por criticidade', 'Antivírus gerenciado', 'Firewall', 'Relatório mensal'] },
+    { nome: 'Premium', itens: ['Tudo do Standard', 'Plantão 24x7 para incidentes críticos', 'Monitoramento 24x7', 'Backup em nuvem', 'Gestão de e-mail', 'Gestor de conta dedicado', 'Consultoria e revisão de risco e custo'] }
   ]
 };
