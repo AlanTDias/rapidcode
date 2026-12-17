@@ -228,13 +228,6 @@ a.card{display:block}
   .form .two{grid-template-columns:1fr}
   .form .btn{width:100%;justify-self:stretch}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
-  #rain{display:none}
-  .marquee__track{flex-wrap:wrap;width:auto;justify-content:center}
-  .marquee__track>[aria-hidden="true"]{display:none}
-}
 @media (max-width:600px){
   .figwide{display:none}
 }

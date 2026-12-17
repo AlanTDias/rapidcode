@@ -9,7 +9,8 @@
     try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = 'none'; }
     return;
   }
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Animações sempre ativas, mesmo com "reduzir movimento" ligado no sistema (decisão do dono do site).
+  var reduce = false;
   var D = window.RC || { servicos: [], produtos: [], planos: [] };
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
