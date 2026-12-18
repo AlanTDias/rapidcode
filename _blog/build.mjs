@@ -23,6 +23,7 @@ const SAIDA = path.join(RAIZ, '_site');
 const POSTS = path.join(RAIZ, '_blog', 'posts');
 const SITE = 'https://www.rapidcode.com.br';
 const AUTOR = 'Equipe RapidCode';
+const AGENDA = 'zzzzz'; // endereço da agenda interna: /blog/zzzzz/
 const FORA = new Set(['_blog', '_site', '.git', '.github', '.gitignore', '.vscode', 'modelos', 'README.md', 'CLAUDE.md', 'node_modules']);
 
 const args = process.argv.slice(2);
@@ -67,7 +68,7 @@ const LOGO = `<svg viewBox="0 0 190 40" width="170" height="36" role="img" aria-
         <text x="44" y="27" font-family="Space Grotesk, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Rapid<tspan fill="#7CFF5C">Code</tspan></text>
       </svg>`;
 
-function pagina({ titulo, descricao, url, tipo = 'website', extraHead = '', corpo, jsonld = [] }) {
+function pagina({ titulo, descricao, url, tipo = 'website', extraHead = '', corpo, jsonld = [], robots = 'index,follow,max-image-preview:large' }) {
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -75,7 +76,7 @@ function pagina({ titulo, descricao, url, tipo = 'website', extraHead = '', corp
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="${robots}">
 <meta name="author" content="${AUTOR}">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="${url}">
@@ -187,7 +188,7 @@ function paginaIndice(pub) {
   return pagina({ titulo, descricao, url, corpo, jsonld });
 }
 
-function paginaPost(p, pub) {
+function paginaPost(p, pub, previa = false) {
   const outros = pub.filter(o => o.slug !== p.slug).slice(0, 3);
   const quando = p.data + 'T09:00:00-03:00';
   const corpo = `  <section class="hero hero--page hero--slim">
@@ -197,7 +198,8 @@ function paginaPost(p, pub) {
         <h1 class="hero__title">${esc(p.titulo)}</h1>
         <p class="hero__lead">${esc(p.descricao)}</p>
         <p class="post__meta mono"><time datetime="${p.data}">${dataLonga(p.data)}</time><span>${p.min} min de leitura</span><span>${AUTOR}</span></p>
-      </div>
+${previa ? `        <p class="previa mono"><a href="/blog/${AGENDA}/">&larr; agenda</a> prévia: entra no ar em ${dataCurta(p.data)} às 9h</p>
+` : ''}      </div>
     </div>
   </section>
 
@@ -235,7 +237,45 @@ ${outros.length ? `
       { '@type': 'ListItem', position: 3, name: p.titulo, item: p.url }] }
   ];
   const extraHead = `<meta property="article:published_time" content="${quando}">\n<meta property="article:author" content="${AUTOR}">\n`;
+  if (previa) return pagina({ titulo: 'Prévia: ' + p.titulo, descricao: p.descricao, url: `${SITE}/blog/${AGENDA}/${p.slug}/`, corpo, robots: 'noindex,nofollow' });
   return pagina({ titulo: p.titulo + ' | Blog RapidCode', descricao: p.descricao, url: p.url, tipo: 'article', extraHead, corpo, jsonld });
+}
+
+// Agenda interna (/blog/zzzzz/): todos os artigos, publicados e agendados, com prévia dos futuros.
+// Fora do menu, do sitemap e do feed, e com noindex. Quem souber o endereço consegue abrir.
+const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+function paginaAgenda(todos) {
+  const ord = todos.slice().sort((a, b) => a.data.localeCompare(b.data) || a.slug.localeCompare(b.slug));
+  const noAr = ord.filter(p => p.data <= HOJE).length;
+  const prox = ord.find(p => p.data > HOJE);
+  let mes = '', itens = '';
+  for (const p of ord) {
+    const [a, m] = p.data.split('-');
+    if (a + m !== mes) {
+      if (mes) itens += '      </ol>\n';
+      mes = a + m;
+      itens += `      <h2 class="agenda__mes">${MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1)} de ${a}</h2>\n      <ol class="agenda">\n`;
+    }
+    const pubd = p.data <= HOJE;
+    const dia = DIAS[new Date(p.data + 'T12:00:00Z').getUTCDay()];
+    itens += `        <li class="agenda__item${pubd ? ' is-pub' : ''}"><span class="agenda__data mono">${dia} ${dataCurta(p.data)}</span><span class="agenda__st mono">${pubd ? 'no ar' : 'agendado'}</span><a href="${pubd ? `/blog/${p.slug}/` : `/blog/${AGENDA}/${p.slug}/`}">${esc(p.titulo)}</a></li>\n`;
+  }
+  if (mes) itens += '      </ol>\n';
+  const corpo = `  <section class="hero hero--page hero--slim">
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <p class="tag mono">$ ls blog/ --agendados</p>
+        <h1 class="hero__title">Agenda do blog</h1>
+        <p class="hero__lead">Página interna: não aparece no menu, no sitemap nem no Google. ${noAr} de ${ord.length} artigos no ar${prox ? `. Próximo: ${dataCurta(prox.data)}, ${esc(prox.titulo)}` : ''}.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--post">
+    <div class="wrap">
+${itens}    </div>
+  </section>`;
+  return pagina({ titulo: 'Agenda do blog | RapidCode', descricao: 'Agenda interna de publicações do blog.', url: `${SITE}/blog/${AGENDA}/`, corpo, robots: 'noindex,nofollow' });
 }
 
 function feed(pub) {
@@ -287,6 +327,14 @@ for (const p of pub) {
   fs.writeFileSync(path.join(dirBlog, p.slug, 'index.html'), paginaPost(p, pub));
 }
 fs.writeFileSync(path.join(SAIDA, 'sitemap.xml'), sitemap(pub));
+
+const dirAgenda = path.join(dirBlog, AGENDA);
+fs.mkdirSync(dirAgenda, { recursive: true });
+fs.writeFileSync(path.join(dirAgenda, 'index.html'), paginaAgenda(todos));
+for (const p of todos.filter(p => p.data > HOJE)) {
+  fs.mkdirSync(path.join(dirAgenda, p.slug), { recursive: true });
+  fs.writeFileSync(path.join(dirAgenda, p.slug, 'index.html'), paginaPost(p, pub, true));
+}
 
 if (!TODOS && !dataArg) {
   const reg = pub.slice().reverse().map(p => `${p.data} ${p.slug}`).join('\n') + '\n';
