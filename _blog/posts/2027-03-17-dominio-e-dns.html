@@ -1,0 +1,53 @@
+---
+titulo: Domínio e DNS: o básico que todo dono de empresa deveria saber
+descricao: O domínio é o endereço da sua empresa na internet, e perdê-lo derruba site e e-mail. Entenda domínio, DNS, quem deve ser o titular e os cuidados essenciais.
+---
+<p>O domínio, como <code>suaempresa.com.br</code>, é um dos ativos digitais mais importantes da empresa. Ele sustenta o site e o e-mail de todo mundo. Mesmo assim, é comum descobrir que o domínio está registrado no CPF de um ex-funcionário, que ninguém sabe a senha do Registro.br ou que a renovação venceu sem ninguém perceber.</p>
+
+<h2>Domínio: o endereço</h2>
+<p>O domínio é o nome registrado em uma entidade oficial. No Brasil, os domínios <code>.br</code> são registrados no <strong>Registro.br</strong>. Pontos essenciais:</p>
+<ul>
+<li><strong>O titular deve ser a empresa</strong>, com o CNPJ, e não uma pessoa física, a agência ou o técnico.</li>
+<li><strong>O domínio tem prazo</strong> e precisa ser renovado. Vencido e não renovado, ele pode ser liberado e registrado por outra pessoa.</li>
+<li><strong>Os contatos cadastrados</strong> recebem avisos de renovação e alterações. Devem ser e-mails ativos e que alguém leia.</li>
+</ul>
+
+<h2>DNS: a lista telefônica</h2>
+<p>O DNS traduz o nome do domínio para os endereços dos servidores. Ele é formado por <strong>registros</strong>, cada um com uma função:</p>
+<ul>
+<li><strong>A / AAAA:</strong> apontam o domínio para o servidor do site.</li>
+<li><strong>CNAME:</strong> apelido, por exemplo <code>www</code> apontando para outro nome.</li>
+<li><strong>MX:</strong> dizem para onde vão os e-mails do domínio, como Microsoft 365 ou Google.</li>
+<li><strong>TXT:</strong> textos de verificação e de segurança, como SPF, DKIM e DMARC.</li>
+</ul>
+<p>Uma alteração errada no DNS pode derrubar o site ou fazer os e-mails pararem de chegar. Por isso, quem tem acesso ao DNS precisa saber o que está fazendo.</p>
+
+<h2>Cuidados essenciais</h2>
+<ol>
+<li><strong>Confirme o titular</strong> do seu domínio. No caso do <code>.br</code>, a consulta pública no site do Registro.br mostra o titular.</li>
+<li><strong>Centralize o acesso</strong> numa conta da empresa, com senha guardada no gerenciador de senhas e <strong>MFA ativada</strong>.</li>
+<li><strong>Ative a renovação automática</strong> ou registre por vários anos, e coloque a data no calendário.</li>
+<li><strong>Mantenha os contatos atualizados</strong>, usando um e-mail de função (como <code>ti@</code>) em vez do e-mail de uma pessoa.</li>
+<li><strong>Documente os registros DNS</strong>: o que cada um faz e por que existe.</li>
+<li><strong>Ative o DNSSEC</strong>, que protege contra falsificação de respostas DNS, quando o provedor permitir.</li>
+<li><strong>Registre variações importantes</strong> do nome, como o <code>.com</code> e erros de digitação óbvios, para evitar uso por golpistas.</li>
+</ol>
+
+<h2>Agência ou fornecedor cuida do domínio?</h2>
+<p>Não há problema em um fornecedor administrar o DNS, desde que:</p>
+<ul>
+<li>O domínio esteja <strong>em nome da empresa</strong>.</li>
+<li>A empresa tenha um acesso próprio ou, no mínimo, a senha guardada.</li>
+<li>O contrato preveja a <strong>devolução dos acessos</strong> ao fim da parceria.</li>
+</ul>
+
+<h2>Sinais de alerta</h2>
+<ul>
+<li>Ninguém sabe onde o domínio está registrado.</li>
+<li>O titular é uma pessoa física que não está mais na empresa.</li>
+<li>Os avisos de renovação vão para um e-mail desativado.</li>
+<li>Não existe registro SPF ou DMARC no domínio.</li>
+</ul>
+
+<h2>Resumo</h2>
+<p>Domínio em nome da empresa, acesso com MFA, renovação garantida, contatos atualizados e DNS documentado. São cuidados simples que evitam ficar de repente sem site e sem e-mail, ou ver o nome da empresa usado em golpes.</p>

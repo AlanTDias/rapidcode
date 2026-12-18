@@ -1,0 +1,49 @@
+---
+titulo: Backup 3-2-1: a regra simples que salva empresas de ransomware
+descricao: Três cópias, dois tipos de mídia, uma fora da empresa. Entenda a regra 3-2-1 de backup, por que ela protege contra ransomware e como aplicar sem gastar muito.
+---
+<p>Quando um ransomware criptografa os arquivos de uma empresa, a pergunta que decide o tamanho do prejuízo é uma só: <strong>existe uma cópia limpa e recente que o ataque não alcançou?</strong> A regra 3-2-1 existe para que a resposta seja sim.</p>
+
+<h2>O que diz a regra</h2>
+<ul>
+<li><strong>3 cópias dos dados:</strong> o original e mais duas cópias de backup.</li>
+<li><strong>2 tipos de armazenamento diferentes:</strong> por exemplo, um disco local (NAS) e um serviço em nuvem.</li>
+<li><strong>1 cópia fora da empresa:</strong> se houver incêndio, roubo ou enchente, uma cópia sobrevive.</li>
+</ul>
+<p>A ideia é simples: nenhum evento sozinho, seja falha de disco, ataque, erro humano ou desastre físico, consegue destruir todas as cópias ao mesmo tempo.</p>
+
+<h2>Por que só "ter backup" não basta contra ransomware</h2>
+<p>Os ataques atuais procuram os backups antes de criptografar. Um HD externo sempre conectado ou uma pasta de backup mapeada na rede é criptografado junto com o resto. Por isso a versão moderna da regra ganhou mais dois números: <strong>3-2-1-1-0</strong>.</p>
+<ul>
+<li><strong>+1 cópia imutável ou desconectada:</strong> uma cópia que não pode ser apagada nem alterada por um período, mesmo por quem tem a senha de administrador. Muitos serviços de backup em nuvem oferecem isso.</li>
+<li><strong>0 erros na verificação:</strong> o backup é testado e restaurado com sucesso de forma periódica.</li>
+</ul>
+
+<h2>Um exemplo prático para pequena empresa</h2>
+<p>Imagine um escritório com 15 pessoas, um servidor de arquivos e o Microsoft 365:</p>
+<ol>
+<li><strong>Cópia 1:</strong> os dados de produção no servidor e no OneDrive/SharePoint.</li>
+<li><strong>Cópia 2:</strong> backup diário automático para um NAS local, com acesso restrito a uma conta de serviço.</li>
+<li><strong>Cópia 3:</strong> réplica do NAS para a nuvem, com retenção imutável de 30 dias.</li>
+<li><strong>Microsoft 365:</strong> backup separado de e-mails e arquivos, porque a lixeira do 365 não é backup.</li>
+</ol>
+<p>Com isso, um disco que queima é resolvido pelo NAS. Um ransomware que alcança o NAS é resolvido pela nuvem imutável. E um incêndio no escritório também é resolvido pela nuvem.</p>
+
+<h2>Perguntas que você deve saber responder</h2>
+<ul>
+<li>Quanto tempo de trabalho podemos perder? Se a resposta é "no máximo um dia", o backup precisa ser pelo menos diário.</li>
+<li>Em quanto tempo precisamos voltar a funcionar? Restaurar 2 TB da nuvem pela internet pode levar dias. A cópia local acelera.</li>
+<li>Quem recebe o alerta quando um backup falha? Se ninguém, ele pode estar falhando há meses.</li>
+<li>Quando foi o último teste de restauração?</li>
+</ul>
+
+<h2>Erros comuns</h2>
+<ul>
+<li>Usar a sincronização (OneDrive, Dropbox) como backup. Se o arquivo é criptografado ou apagado, a mudança sincroniza também.</li>
+<li>Guardar o HD de backup na mesma sala do servidor.</li>
+<li>Usar a mesma senha de administrador no servidor e no sistema de backup.</li>
+<li>Nunca testar a restauração.</li>
+</ul>
+
+<h2>Resumo</h2>
+<p>Backup bem feito não é caro e é a diferença entre um susto e o fechamento da empresa. Comece verificando se você tem as três cópias, dois meios e uma fora de casa. Depois, garanta que pelo menos uma delas seja imutável e teste a restauração.</p>

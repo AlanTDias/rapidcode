@@ -1,0 +1,56 @@
+---
+titulo: Como testar se o seu backup realmente funciona
+descricao: Backup que nunca foi restaurado é só uma esperança. Veja um roteiro simples de teste de restauração, com o que medir, com que frequência e como registrar.
+---
+<p>Muitas empresas descobrem que o backup não funciona no pior momento possível: quando precisam dele. O disco de backup estava cheio desde março, a tarefa parou depois de uma troca de senha ou os arquivos copiados estavam corrompidos. Nenhum desses problemas aparece até alguém tentar restaurar.</p>
+<p>A solução é simples: <strong>restaurar de propósito, com frequência, antes que seja necessário.</strong></p>
+
+<h2>O que um teste precisa responder</h2>
+<ol>
+<li><strong>Os dados estão lá?</strong> O backup contém o que deveria conter?</li>
+<li><strong>Os dados abrem?</strong> Os arquivos restaurados estão íntegros?</li>
+<li><strong>Os dados são recentes?</strong> A última cópia é de quando?</li>
+<li><strong>Quanto tempo leva?</strong> A restauração cabe no tempo que a empresa aguenta ficar parada?</li>
+</ol>
+
+<h2>Três níveis de teste</h2>
+<h3>Nível 1: arquivo isolado (todo mês)</h3>
+<p>Escolha um arquivo aleatório, como uma planilha do financeiro de duas semanas atrás, e restaure em uma pasta separada. Abra o arquivo e confira se está correto. Leva 15 minutos.</p>
+
+<h3>Nível 2: pasta ou caixa de e-mail (todo trimestre)</h3>
+<p>Restaure uma pasta inteira de um setor ou a caixa de e-mail de um usuário do Microsoft 365. Confira a estrutura, as permissões e a quantidade de arquivos.</p>
+
+<h3>Nível 3: servidor ou sistema completo (todo ano)</h3>
+<p>Restaure um servidor ou o sistema principal da empresa em um ambiente isolado, como uma máquina virtual de teste. Ligue, abra o sistema e cronometre o processo do início ao fim. É este teste que mostra se a empresa voltaria a funcionar em horas ou em dias.</p>
+
+<h2>Teste também a cópia de fora</h2>
+<p>Não teste só a cópia local, que é a mais rápida. Restaure também a partir da nuvem ou da cópia externa, porque é ela que salva a empresa num ataque de ransomware ou num incêndio. Muitas vezes a surpresa está justamente na velocidade: baixar 1 TB pela internet pode levar muito mais tempo do que se imagina.</p>
+
+<h2>Registre cada teste</h2>
+<p>Um registro simples já serve como evidência para auditorias, seguradoras e clientes:</p>
+<ul>
+<li>Data do teste e quem executou.</li>
+<li>O que foi restaurado e de qual cópia (local ou nuvem).</li>
+<li>Data do backup usado.</li>
+<li>Tempo total da restauração.</li>
+<li>Resultado: sucesso ou falha, e o que foi corrigido.</li>
+</ul>
+
+<h2>Monitore todos os dias</h2>
+<p>Teste periódico não substitui o acompanhamento diário. Garanta que:</p>
+<ul>
+<li>O sistema de backup envia um relatório de sucesso ou falha.</li>
+<li>Uma pessoa definida lê esse relatório, e não uma caixa de e-mail esquecida.</li>
+<li>Falhas seguidas geram um alerta e uma ação, e não ficam para "quando der".</li>
+</ul>
+
+<h2>Sinais de alerta</h2>
+<ul>
+<li>O backup "sempre deu certo", mas ninguém sabe a última vez que um arquivo foi restaurado.</li>
+<li>O tamanho do backup não cresce há meses, mesmo com a empresa produzindo dados.</li>
+<li>A senha do sistema de backup é a mesma do administrador da rede.</li>
+<li>Ninguém sabe dizer onde fica a cópia de fora da empresa.</li>
+</ul>
+
+<h2>Resumo</h2>
+<p>Quinze minutos por mês testando a restauração valem mais do que qualquer promessa de "backup automático". Marque no calendário: teste de arquivo todo mês, de pasta todo trimestre e de sistema completo uma vez por ano. Na hora da crise, você vai saber exatamente o que esperar.</p>

@@ -1,0 +1,48 @@
+---
+titulo: Antivírus ou EDR: qual a diferença e do que sua empresa precisa
+descricao: O antivírus tradicional procura ameaças conhecidas. O EDR observa comportamentos e reage a ataques novos. Entenda a diferença e quando vale migrar.
+---
+<p>Durante décadas, proteger um computador significava instalar um antivírus. Os ataques mudaram: hoje muitos não usam um "vírus" conhecido, e sim ferramentas legítimas do próprio Windows, senhas roubadas e técnicas que mudam a cada campanha. Foi para isso que surgiu o <strong>EDR</strong> (<em>Endpoint Detection and Response</em>).</p>
+
+<h2>Antivírus tradicional: o porteiro com lista</h2>
+<p>O antivírus clássico compara arquivos com uma lista de ameaças conhecidas (assinaturas) e usa algumas regras para identificar comportamentos suspeitos. Ele é bom para bloquear ameaças comuns e já catalogadas.</p>
+<p><strong>Limitação:</strong> ataques novos ou que usam ferramentas legítimas passam despercebidos. E quando algo acontece, o antivírus normalmente não conta a história do ataque.</p>
+
+<h2>EDR: a câmera de segurança com vigilante</h2>
+<p>O EDR registra continuamente o que acontece em cada computador: processos abertos, conexões de rede, alterações em arquivos, comandos executados. Com isso, ele consegue:</p>
+<ul>
+<li><strong>Detectar comportamentos suspeitos</strong>, mesmo sem assinatura conhecida. Exemplo: um documento do Word que abre o PowerShell e baixa algo da internet.</li>
+<li><strong>Reagir automaticamente:</strong> isolar o computador da rede, encerrar processos, desfazer alterações.</li>
+<li><strong>Mostrar a linha do tempo do ataque:</strong> por onde entrou, o que fez e quais máquinas foram atingidas.</li>
+<li><strong>Permitir investigação e resposta remota</strong>, sem ir até a máquina.</li>
+</ul>
+
+<h2>E o tal do XDR e MDR?</h2>
+<ul>
+<li><strong>XDR (Extended Detection and Response):</strong> o mesmo conceito do EDR, ampliado para e-mail, identidades, nuvem e rede, correlacionando tudo.</li>
+<li><strong>MDR (Managed Detection and Response):</strong> um serviço em que uma equipe especializada monitora os alertas do EDR/XDR e responde por você, inclusive fora do horário comercial.</li>
+</ul>
+<p>Para empresas sem time de segurança, o ponto é este: <strong>EDR sem ninguém olhando os alertas perde muito do valor.</strong></p>
+
+<h2>Do que a sua empresa precisa?</h2>
+<ul>
+<li><strong>O antivírus embutido</strong> (Microsoft Defender Antivírus, que já vem no Windows) é um bom ponto de partida para empresas muito pequenas, desde que esteja ativo e atualizado.</li>
+<li><strong>EDR</strong> faz sentido para praticamente qualquer empresa que trate dados de clientes, tenha trabalho remoto ou não possa ficar parada. Ataques de ransomware atingem empresas de todos os tamanhos.</li>
+<li><strong>EDR com monitoramento (MDR)</strong> é indicado quando não há ninguém para acompanhar os alertas, especialmente à noite e nos fins de semana, que é quando muitos ataques acontecem.</li>
+</ul>
+<p>Para quem usa Microsoft 365 Business Premium, o <strong>Defender for Business</strong> já inclui recursos de EDR. Vale conferir antes de comprar outra ferramenta.</p>
+
+<h2>Perguntas para escolher uma solução</h2>
+<ol>
+<li>Ela isola automaticamente um computador comprometido?</li>
+<li>Protege Windows, Mac, servidores e celulares, conforme o seu parque?</li>
+<li>Quem recebe e trata os alertas? E fora do horário comercial?</li>
+<li>Oferece proteção contra adulteração, para que o atacante não consiga desligar o EDR?</li>
+<li>Integra com o e-mail e as identidades (XDR)?</li>
+</ol>
+
+<h2>EDR não faz milagre</h2>
+<p>Ele é uma camada, não a solução inteira. Continua sendo essencial ter MFA, atualizações em dia, backup 3-2-1 e equipe treinada. Um EDR excelente num computador sem atualização e com senha fraca terá muito trabalho.</p>
+
+<h2>Resumo</h2>
+<p>Antivírus bloqueia o que já é conhecido. EDR observa, detecta o que é novo e reage. Para a maioria das empresas hoje, o caminho é EDR com alguém responsável por responder aos alertas, seja um time interno ou um serviço contratado.</p>

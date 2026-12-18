@@ -1,0 +1,56 @@
+---
+titulo: Firewall: o porteiro da rede da sua empresa
+descricao: Entenda o que um firewall faz, a diferença entre o roteador da operadora e um firewall de verdade e o que configurar para proteger a rede da empresa.
+---
+<p>Toda empresa conectada à internet tem uma fronteira entre a rede interna e o resto do mundo. Quem controla o que entra e o que sai por essa fronteira é o <strong>firewall</strong>. Em muitas pequenas empresas, esse papel fica a cargo do modem da operadora, configurado de fábrica, e isso costuma ser pouco.</p>
+
+<h2>O que um firewall faz</h2>
+<p>Pense num porteiro de prédio comercial. Ele:</p>
+<ul>
+<li><strong>Decide quem entra:</strong> bloqueia conexões vindas da internet que não foram autorizadas.</li>
+<li><strong>Controla quem sai e para onde:</strong> pode impedir acesso a sites maliciosos ou categorias indesejadas.</li>
+<li><strong>Separa os andares:</strong> isola redes internas, como visitantes, câmeras e servidores.</li>
+<li><strong>Registra o movimento:</strong> mantém logs para investigar incidentes.</li>
+</ul>
+
+<h2>Roteador da operadora não é firewall corporativo</h2>
+<p>O equipamento da operadora faz o básico: compartilha a internet e bloqueia conexões de entrada não solicitadas. Mas normalmente não tem:</p>
+<ul>
+<li>Inspeção de tráfego para identificar ameaças (IPS).</li>
+<li>Filtro de conteúdo e de sites maliciosos.</li>
+<li>VPN robusta com MFA para acesso remoto.</li>
+<li>Segmentação de redes com regras entre elas.</li>
+<li>Relatórios e logs úteis.</li>
+<li>Atualizações frequentes de segurança.</li>
+</ul>
+<p>Os chamados <strong>firewalls de próxima geração (NGFW)</strong>, de fabricantes como Fortinet, Sophos e outros, reúnem tudo isso num único equipamento, em modelos acessíveis para pequenas empresas.</p>
+
+<h2>Configurações que fazem diferença</h2>
+<ol>
+<li><strong>Feche tudo o que não precisa estar aberto.</strong> Revise as portas liberadas para a internet. RDP exposto é um convite a ataques.</li>
+<li><strong>Segmente a rede:</strong> corporativa, servidores, visitantes e dispositivos (câmeras, impressoras) em redes separadas.</li>
+<li><strong>Ative IPS e filtro web</strong> para bloquear ataques conhecidos e sites maliciosos.</li>
+<li><strong>Use VPN com MFA</strong> para acesso remoto.</li>
+<li><strong>Restrinja a administração:</strong> a tela de gerenciamento do firewall nunca deve ficar acessível pela internet.</li>
+<li><strong>Troque a senha padrão</strong> e use contas individuais para quem administra.</li>
+<li><strong>Mantenha o firmware atualizado.</strong> Firewalls são alvos frequentes, e falhas neles são exploradas rapidamente.</li>
+<li><strong>Faça backup da configuração</strong> sempre que alterar algo.</li>
+</ol>
+
+<h2>Licenças e assinaturas</h2>
+<p>A maioria dos firewalls corporativos depende de uma assinatura anual para manter as proteções atualizadas (IPS, filtro web, antivírus de rede). Com a assinatura vencida, o equipamento continua roteando, mas a proteção fica parada no tempo. Anote a data de renovação no inventário.</p>
+
+<h2>Firewall também no computador</h2>
+<p>Além do firewall da rede, cada computador tem o seu (o Firewall do Windows). Mantenha-o ativo, principalmente em notebooks que saem da empresa e se conectam a redes desconhecidas.</p>
+
+<h2>Sinais de que seu firewall precisa de atenção</h2>
+<ul>
+<li>Ninguém sabe a senha de administração ou quem configurou.</li>
+<li>O firmware não é atualizado há mais de um ano.</li>
+<li>Há portas abertas que ninguém sabe explicar.</li>
+<li>A rede de visitantes enxerga os computadores da empresa.</li>
+<li>A assinatura de proteção venceu.</li>
+</ul>
+
+<h2>Resumo</h2>
+<p>O firewall é a primeira linha de defesa da rede. Um equipamento adequado, bem configurado e atualizado bloqueia boa parte dos ataques antes que cheguem aos computadores. Se o porteiro da sua empresa é o modem da operadora com a senha de fábrica, vale uma conversa com seu suporte de TI.</p>

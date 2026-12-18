@@ -1,0 +1,46 @@
+---
+titulo: SPF, DKIM e DMARC: a proteção do e-mail explicada sem jargão
+descricao: Entenda de forma simples o que são SPF, DKIM e DMARC, por que eles impedem golpistas de usar o nome da sua empresa e evitam que seus e-mails caiam no spam.
+---
+<p>Qualquer pessoa pode enviar um e-mail fingindo ser <code>financeiro@suaempresa.com.br</code>. O e-mail foi criado nos anos 1980 sem nenhuma verificação de remetente. Golpistas aproveitam isso para mandar boletos falsos e pedidos de pagamento em nome de empresas reais. Três registros simples no DNS do seu domínio mudam esse jogo: <strong>SPF, DKIM e DMARC</strong>.</p>
+
+<h2>SPF: a lista de quem pode enviar</h2>
+<p>O SPF (Sender Policy Framework) é uma lista publicada no DNS dizendo quais servidores estão autorizados a enviar e-mails pelo seu domínio. Por exemplo: "os e-mails da suaempresa.com.br saem pelo Microsoft 365 e pela plataforma de e-mail marketing X".</p>
+<p>Quando um servidor recebe um e-mail, ele consulta essa lista. Se o e-mail veio de outro lugar, é suspeito.</p>
+<p><strong>Analogia:</strong> é a lista de motoristas autorizados a dirigir os carros da empresa.</p>
+
+<h2>DKIM: a assinatura digital</h2>
+<p>O DKIM (DomainKeys Identified Mail) adiciona uma assinatura criptográfica a cada e-mail enviado. O destinatário confere essa assinatura com uma chave pública publicada no seu DNS. Se a assinatura bate, o e-mail realmente saiu da sua empresa e <strong>não foi alterado no caminho</strong>.</p>
+<p><strong>Analogia:</strong> é o lacre do envelope. Se foi violado, dá para perceber.</p>
+
+<h2>DMARC: a regra do que fazer com os falsos</h2>
+<p>O DMARC junta os dois anteriores e diz aos servidores de destino o que fazer quando um e-mail em nome do seu domínio <strong>falha</strong> na verificação:</p>
+<ul>
+<li><code>p=none</code>: só monitorar e enviar relatórios. É o ponto de partida.</li>
+<li><code>p=quarantine</code>: mandar para a caixa de spam.</li>
+<li><code>p=reject</code>: recusar o e-mail.</li>
+</ul>
+<p>Além disso, o DMARC envia <strong>relatórios</strong> mostrando quem está mandando e-mails em nome do seu domínio, sejam serviços legítimos esquecidos ou golpistas.</p>
+
+<h2>Por que isso importa para a sua empresa</h2>
+<ul>
+<li><strong>Protege clientes e fornecedores</strong> de golpes com o seu nome, como boleto falso e troca de conta bancária.</li>
+<li><strong>Melhora a entrega</strong>: Gmail, Outlook e Yahoo dão preferência a domínios autenticados, e grandes provedores já exigem esses registros de quem envia muitos e-mails.</li>
+<li><strong>Protege a reputação</strong> do seu domínio.</li>
+</ul>
+
+<h2>Como implantar sem derrubar seus próprios e-mails</h2>
+<ol>
+<li><strong>Liste todos os serviços que enviam e-mail pelo seu domínio:</strong> Microsoft 365 ou Google, sistema de gestão que manda notas fiscais, plataforma de marketing, site, sistema de chamados.</li>
+<li><strong>Publique o SPF</strong> incluindo todos eles. Atenção: só pode existir <strong>um</strong> registro SPF por domínio.</li>
+<li><strong>Ative o DKIM</strong> em cada serviço que permitir. Normalmente é só publicar um ou dois registros no DNS.</li>
+<li><strong>Publique o DMARC com <code>p=none</code></strong> e um endereço para receber os relatórios.</li>
+<li><strong>Acompanhe os relatórios</strong> por algumas semanas e corrija os serviços legítimos que falham.</li>
+<li><strong>Endureça aos poucos:</strong> <code>quarantine</code> e depois <code>reject</code>.</li>
+</ol>
+
+<h2>Como verificar o seu domínio</h2>
+<p>Existem verificadores gratuitos na internet: basta digitar o domínio para ver se SPF, DKIM e DMARC estão publicados e corretos. Você também pode abrir um e-mail recebido da sua empresa no Gmail, clicar em "Mostrar original" e ver se aparece <code>PASS</code> nos três.</p>
+
+<h2>Resumo</h2>
+<p>SPF diz quem pode enviar, DKIM assina e DMARC define o que fazer com os falsos. São três registros de DNS, configurados uma vez e revisados de tempos em tempos, que protegem o nome da sua empresa e fazem seus e-mails chegarem na caixa de entrada.</p>

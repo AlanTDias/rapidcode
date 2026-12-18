@@ -1,0 +1,52 @@
+---
+titulo: Permissões de pastas: como organizar sem virar bagunça
+descricao: Pastas abertas para todos facilitam vazamentos e ataques. Veja como organizar permissões de arquivos por setor, com grupos e o princípio do menor privilégio.
+---
+<p>Em muitas empresas, o servidor de arquivos ou o SharePoint tem uma regra não escrita: todo mundo acessa tudo. É prático, até o dia em que um estagiário abre a planilha de salários, um ex-funcionário baixa a lista de clientes ou um ransomware usa a conta de uma recepcionista para criptografar a empresa inteira.</p>
+
+<h2>O princípio do menor privilégio</h2>
+<p>Cada pessoa deve ter acesso <strong>apenas ao que precisa</strong> para fazer o seu trabalho, nem mais, nem menos. Isso reduz:</p>
+<ul>
+<li>O estrago de um ataque, porque uma conta comprometida só alcança o que ela acessa.</li>
+<li>Vazamentos acidentais e intencionais.</li>
+<li>Arquivos apagados ou alterados por engano.</li>
+</ul>
+
+<h2>Organize por grupos, nunca por pessoas</h2>
+<p>O erro mais comum é dar permissão diretamente para a "Maria" e o "João". Quando eles mudam de função ou saem, ninguém lembra de tirar. O certo é:</p>
+<ol>
+<li>Criar <strong>grupos</strong> por setor ou função: Financeiro, Comercial, RH, Diretoria.</li>
+<li>Dar permissão <strong>aos grupos</strong>, nas pastas ou sites.</li>
+<li>Colocar e tirar <strong>pessoas dos grupos</strong> conforme entram, mudam de função ou saem.</li>
+</ol>
+<p>Assim, a entrada de um novo funcionário no Comercial se resume a adicioná-lo a um grupo.</p>
+
+<h2>Uma estrutura simples que funciona</h2>
+<ul>
+<li><strong>Uma área por setor</strong> (pasta raiz no servidor ou site no SharePoint), acessível só ao grupo daquele setor.</li>
+<li><strong>Uma área comum</strong> para todos, com modelos, políticas e comunicados, preferencialmente só leitura para a maioria.</li>
+<li><strong>Uma área de projetos</strong> para trabalhos entre setores, com grupos específicos por projeto.</li>
+<li><strong>Dois níveis de acesso:</strong> leitura e edição. "Controle total" fica só com a TI.</li>
+</ul>
+
+<h2>Evite estas armadilhas</h2>
+<ul>
+<li><strong>Exceções demais:</strong> permissões quebradas em subpastas viram um labirinto impossível de auditar. Se uma subpasta precisa de outra permissão, talvez ela devesse estar em outra área.</li>
+<li><strong>"Todos" com edição:</strong> grupos como "Todos" ou "Usuários do domínio" com permissão de modificar em pastas importantes.</li>
+<li><strong>Usuários comuns como administradores</strong> do servidor ou do SharePoint.</li>
+<li><strong>Links "qualquer pessoa com o link"</strong> no SharePoint e OneDrive para documentos internos.</li>
+</ul>
+
+<h2>Revise periodicamente</h2>
+<p>Permissões tendem a crescer com o tempo, porque alguém pede acesso "só por hoje" e nunca é retirado. A cada trimestre ou semestre:</p>
+<ul>
+<li>Peça a cada gestor que confirme quem deve estar no grupo do seu setor.</li>
+<li>Revise compartilhamentos externos e links anônimos.</li>
+<li>Remova contas de quem saiu.</li>
+</ul>
+
+<h2>Por que isso importa ainda mais com IA</h2>
+<p>Assistentes como o Microsoft 365 Copilot respeitam as permissões existentes. Isso é bom, mas também significa que <strong>uma pasta aberta demais vira uma resposta aberta demais</strong>. Se alguém perguntar "quais são os salários da empresa?" e a planilha estiver acessível, a IA vai encontrar. Arrumar permissões é um pré-requisito para usar IA corporativa com segurança.</p>
+
+<h2>Resumo</h2>
+<p>Grupos por setor, menor privilégio, poucas exceções e revisão periódica. Com essas quatro regras, a estrutura de arquivos da empresa fica mais segura, mais fácil de manter e pronta para crescer.</p>
